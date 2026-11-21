@@ -15,7 +15,7 @@ get_header();
 <?php
   $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-  <main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+  <main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
 	<?php if ( have_posts() ) :
 	  while ( have_posts() ) : the_post(); ?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?> >
@@ -27,7 +27,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_published_date_post', true ) ) : ?>
 			<span class="posted-on">
 			  <?php printf(
-				'<span id="published-title">%s</span> <a href="%s">%s</a>',
+				'<span class="published-title">%s</span> <a href="%s">%s</a>',
 				esc_html__( 'Published:', 'bootcms' ),
 				esc_url( get_day_link(
 				  get_the_date( 'Y' ),
@@ -41,7 +41,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_modified_date_post', false ) ) : ?>
 			<span class="modified-on">
 			  <?php printf(
-				'<span id="modified-title">%s</span> %s',
+				'<span class="modified-title">%s</span> %s',
 				esc_html__( 'Modified:', 'bootcms' ),
 				esc_html( get_the_modified_date() )
 			  ); ?>
@@ -49,7 +49,7 @@ get_header();
 		  <?php endif; ?>
 		  <?php if ( get_theme_mod( 'bootcms_author_of_post', true ) ) : ?>
 			<span class="posted-by">
-			  <span id="author-title"><?php esc_html_e( 'Author: ', 'bootcms' ); ?></span>
+			  <span class="author-title"><?php esc_html_e( 'Author: ', 'bootcms' ); ?></span>
 			  <a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>">
 				<?php the_author(); ?>
 			  </a>
@@ -58,7 +58,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_category_of_post', true ) ) : ?>
 			<span class="posted-in">
 			  <?php printf(
-				'<span id="category-title">%s</span> %s',
+				'<span class="category-title">%s</span> %s',
 				esc_html__( 'Category:', 'bootcms' ),
 				get_the_category_list( ', ' )
 			  ); ?>
@@ -67,7 +67,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_post_tags', false ) ) : ?>
 			<span class="posted-tags">
 			  <?php printf(
-				'<span id="tags-title">%s</span> %s',
+				'<span class="tags-title">%s</span> %s',
 				esc_html__( 'Tags:', 'bootcms' ),
 				get_the_tag_list( '', ', ' )
 			  ); ?>
@@ -76,7 +76,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_comments_count', false ) ) : ?>
 			<span class="comments-count">
 			  <?php printf(
-				'<span id="comments-title">%s</span> <a href="%s">%s</a>',
+				'<span class="comments-title">%s</span> <a href="%s">%s</a>',
 				esc_html__( 'Comments:', 'bootcms' ),
 				esc_url( get_comments_link() ),
 				esc_html( get_comments_number() )
@@ -85,7 +85,7 @@ get_header();
 		  <?php endif; ?>
 		  <?php if ( get_theme_mod( 'bootcms_discussion_status', false ) ) : ?>
 			<span class="discussion-status">
-			  <span id="discussion-title"><?php esc_html_e( 'Discussion: ', 'bootcms' ); ?></span>
+			  <span class="discussion-title"><?php esc_html_e( 'Discussion: ', 'bootcms' ); ?></span>
 			  <?php if ( comments_open() ) : ?>
 				<?php esc_html_e( 'Open', 'bootcms' ); ?>
 			  <?php else : ?>
@@ -101,20 +101,22 @@ get_header();
 			echo '</figure>';
 		  } ?>
 		  <div class="entry-content">
-			<?php global $page, $numpages; 
-			if ( $page > 1 ) { ?>
-			<p class="post-continuation"><?php echo esc_html__( '... more', 'bootcms' ); ?></p>
-			<?php }			
-			the_content();			
-			if ( $page < $numpages ) { ?>
-			<p class="post-continuation"><?php echo esc_html__( 'more ...', 'bootcms' ); ?></p>
-			<?php }	?>
+ 		<?php 
+ 		$current_page = (int) $wp_query->get( 'page' );
+ 		$paginated = wp_link_pages( array( 'echo' => 0 ) );
+ 		if ( $current_page > 1 ) { ?>
+ 		<p class="post-continuation"><?php echo esc_html__( '... more', 'bootcms' ); ?></p>
+ 		<?php }			
+ 		the_content();			
+ 		if ( ! empty( $paginated ) ) { ?>
+ 		<p class="post-continuation"><?php echo esc_html__( 'more ...', 'bootcms' ); ?></p>
+ 		<?php }	?>
 		  </div>
 		  <div id="call2action">
 			<?php
 			  $cta_html = get_theme_mod( 'bootcms_post_cta_html', '' );
 			  if ( ! empty( $cta_html ) ) :
-				echo $cta_html; 
+				echo wp_kses_post( $cta_html );
 			  endif; 
 			?>		
 		  </div>		  

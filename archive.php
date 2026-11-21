@@ -15,7 +15,7 @@ get_header();
 <?php
   $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-  <main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+  <main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
   <h2 id="archive-title"><?php the_archive_title(); ?></h2>
   <?php if ( have_posts() ) :
 	while ( have_posts() ) : the_post(); ?>
@@ -28,7 +28,7 @@ get_header();
 		  <?php if ( ! is_date() && get_theme_mod( 'bootcms_published_date_post', true ) ) : ?>
 			<span class="posted-on">
 			  <?php printf(
-				'<span id="published-title">%s</span> <a href="%s">%s</a>',
+				'<span class="published-title">%s</span> <a href="%s">%s</a>',
 				esc_html__( 'Published:', 'bootcms' ),
 				esc_url( get_day_link(
 				  get_the_date( 'Y' ),
@@ -42,7 +42,7 @@ get_header();
 		  if ( get_theme_mod( 'bootcms_modified_date_post', false ) ) : ?>
 			<span class="modified-on">
 			  <?php printf(
-				'<span id="modified-title">%s</span> %s',
+				'<span class="modified-title">%s</span> %s',
 				esc_html__( 'Modified:', 'bootcms' ),
 				esc_html( get_the_modified_date() )
 			  ); ?>
@@ -50,7 +50,7 @@ get_header();
 		  <?php endif; 
 		  if ( ! is_author() && get_theme_mod( 'bootcms_author_of_post', true ) ) : ?>
 			<span class="posted-by">
-			  <span id="author-title"><?php esc_html_e( 'Author: ', 'bootcms' ); ?></span>
+			  <span class="author-title"><?php esc_html_e( 'Author: ', 'bootcms' ); ?></span>
 			  <a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>">
 				<?php the_author(); ?>
 			  </a>
@@ -68,7 +68,7 @@ get_header();
 				$category_links[] = '<a href="' . esc_url( get_category_link( $category->term_id ) ) . '">' . esc_html( $category->name ) . '</a>';
 			  endforeach;
 			  if ( ! empty( $category_links ) ) : ?>
-				<span class="posted-in"><span id="category-title">
+				<span class="posted-in"><span class="category-title">
 				<?php if ( is_category() ) { esc_html_e( 'Other Categories:', 'bootcms' ); }
 				  else { esc_html_e( 'Categories:', 'bootcms' ); }
 				?></span>
@@ -90,7 +90,7 @@ get_header();
 				$tag_links[] = '<a href="' . esc_url( get_tag_link( $tag->term_id ) ) . '">' . esc_html( $tag->name ) . '</a>';
 			  endforeach;
 			  if ( ! empty( $tag_links ) ) : ?>
-				<span class="posted-tags"><span id="tags-title">
+				<span class="posted-tags"><span class="tags-title">
 				<?php if ( is_tag() ) { esc_html_e( 'Other Tags:', 'bootcms' ); }
 				else { esc_html_e( 'Tags:', 'bootcms' ); }
 				?></span>
@@ -103,7 +103,7 @@ get_header();
 		  if ( get_theme_mod( 'bootcms_comments_count', false ) ) : ?>
 			<span class="comments-count">
 			  <?php printf(
-				'<span id="comments-title">%s</span> <a href="%s">%s</a>',
+				'<span class="comments-title">%s</span> <a href="%s">%s</a>',
 				esc_html__( 'Comments:', 'bootcms' ),
 				esc_url( get_comments_link() ),
 				esc_html( get_comments_number() )
@@ -112,7 +112,7 @@ get_header();
 		  <?php endif; 
 		  if ( get_theme_mod( 'bootcms_discussion_status', false ) ) : ?>
 			<span class="discussion-status">
-			  <span id="discussion-title"><?php esc_html_e( 'Discussion: ', 'bootcms' ); ?></span>
+			  <span class="discussion-title"><?php esc_html_e( 'Discussion: ', 'bootcms' ); ?></span>
 			  <?php if ( comments_open() ) : ?>
 				<?php esc_html_e( 'Open', 'bootcms' ); ?>
 			  <?php else : ?>
@@ -137,7 +137,7 @@ get_header();
 	  $cta_html = get_theme_mod( 'bootcms_post_cta_html', '' );
 	  if ( ! empty( $cta_html ) ) : ?>
 	  <hr id="cta-hr">	  
-	<?php	echo $cta_html; 
+	<?php	echo wp_kses_post( $cta_html );
 	  endif; ?>	
 	</div>	
 	<!-- the pagination -->

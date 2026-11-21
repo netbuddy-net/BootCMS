@@ -17,10 +17,10 @@
 	<meta name="description" content="<?php echo esc_attr( $description ); ?>">
 <?php else : ?>	
 	<?php if ( get_bloginfo( 'description' ) ) : ?>
-	<meta name="description" content="<?php echo get_the_title() . ', ' . esc_html( get_bloginfo( 'description' ) ); ?>">
+	<meta name="description" content="<?php echo esc_attr( get_the_title() . ', ' . get_bloginfo( 'description' ) ); ?>">
 	<?php endif; ?>	
 <?php endif; ?>  
-<?php  wp_head(); ?>
+<?php wp_head(); ?>
 </head>
 
 <?php $body_tag_classes = get_theme_mod( 'bootcms_body_tag_classes', '' ); ?>
@@ -54,7 +54,7 @@
   if ( $dateModified ) : ?>
     <meta itemprop="dateModified" content="<?php echo esc_attr( $dateModified ); ?>">
 <?php endif; ?>
-  <link itemprop="isPartOf" href="<?php echo get_site_url(); ?>"> 
+  <link itemprop="isPartOf" href="<?php echo esc_url( get_site_url() ); ?>">
 <?php $bootcms_css_framework = get_theme_mod( 'bootcms_css_framework', 'bootcms' );
 $bootcms_top_container_type = get_theme_mod( 'bootcms_top_container_type', 'bootcms-container-fluid' ); 
 $bootcms_container_tag_classes = get_theme_mod( 'bootcms_top_container_classes', '' );
@@ -254,7 +254,7 @@ if ( $bootcms_container_tag_classes ) { $bootcms_top_container_class = $bootcms_
 			  'theme_location' => 'primary',
 			  'container'      => false,
 			  'items_wrap'     => '%3$s',
-			  'fallback_cb'    => false,
+			  'fallback_cb'    => '__return_false',
 			  'walker'         => new BootCMS_Bulma_Walker(),
 			) );
 		  ?>      
@@ -287,9 +287,9 @@ if ( $bootcms_container_tag_classes ) { $bootcms_top_container_class = $bootcms_
 	  </div>    
 	  <?php
 	  wp_nav_menu( array(
-        'theme_location' => 'primary',
+         'theme_location' => 'primary',
 		'container_class' => 'bootcms-menu-container',
-		'fallback_cb'    => false,
+		'fallback_cb'    => '__return_false',
 	  ) );
 	  ?>
 	</nav> 

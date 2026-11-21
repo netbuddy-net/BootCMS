@@ -15,7 +15,7 @@ get_header();
 <?php
   $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-  <main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+  <main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
   <h2><?php echo esc_html( get_theme_mod( 'bootcms_posts_home_title', 'Published Posts' ) ); ?></h2>
   <?php if ( have_posts() ) :
 	while ( have_posts() ) : the_post(); ?>
@@ -110,7 +110,7 @@ get_header();
 	  $cta_html = get_theme_mod( 'bootcms_post_cta_html', '' );
 	  if ( ! empty( $cta_html ) ) : ?>
 	  <hr id="cta-hr">	  
-	<?php	echo $cta_html; 
+	<?php	echo wp_kses_post( $cta_html );
 	  endif; ?>		
 	</div>
 	<!-- the pagination -->

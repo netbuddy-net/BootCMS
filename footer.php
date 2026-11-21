@@ -43,12 +43,12 @@
 	<?php endif; ?>
 	<div class="footer-baseline">
       <span class="bootcms-copyright">&copy; <span itemprop="copyrightYear" class="nbyear"> <?php echo esc_html( wp_date( 'Y' ) ); ?> </span></span>
-	  <?php if ( get_bloginfo( 'bootcms_copyright-name' ) ) : ?>
+	  <?php if ( get_theme_mod( 'bootcms_copyright_name', '' ) ) : ?>
 	  <span itemprop="copyrightHolder" itemscope itemtype="https://schema.org/Organization">
 		<span itemprop="name"> <?php echo esc_html( get_theme_mod( 'bootcms_copyright_name', '' ) ); ?> </span>
 	  </span>
 	  <?php endif; ?>
-	  <?php if ( get_bloginfo( 'bootcms_copyright-notice' ) ) : ?>
+	  <?php if ( get_theme_mod( 'bootcms_copyright_notice', '' ) ) : ?>
 	  <span itemprop="copyrightNotice"> <?php echo esc_html( get_theme_mod( 'bootcms_copyright_notice', '' ) ); ?> </span>
 	  <?php endif; ?>
 	</div>	

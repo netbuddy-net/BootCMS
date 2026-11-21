@@ -42,11 +42,13 @@ function bootcms_search_snippets( $content, $search ) {
 	$position = $match[1];
 	// Find the beginning of the sentence.
 	$before = substr( $content, 0, $position );
-	$sentence_start = max(
-	  strrpos( $before, '.' ),
-	  strrpos( $before, '!' ),
-	  strrpos( $before, '?' )
-	);
+	$sentence_start = false;
+	foreach ( array( '.', '!', '?' ) as $punctuation ) {
+	  $punctuation_position = strrpos( $before, $punctuation );
+	  if ( false !== $punctuation_position && ( false === $sentence_start || $punctuation_position > $sentence_start ) ) {
+		$sentence_start = $punctuation_position;
+	  }
+	}
 	$sentence_start = false === $sentence_start ? 0 : $sentence_start + 1;
 	// Find the end of the sentence.
 	$after = substr( $content, $position );
@@ -93,7 +95,7 @@ function bootcms_search_snippets( $content, $search ) {
 <div class="section-wrapper">
 <?php $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-<main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+<main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
   <header class="page-header">
 	<h2 class="page-title">
 	<?php

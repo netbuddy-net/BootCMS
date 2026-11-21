@@ -104,7 +104,7 @@ function help_docs_customize_register( $wp_customize ) {
     'type'        => 'hidden',
     'section'     => 'help_documents',
     'description' => '<a href="' .
-        esc_url( get_template_directory_uri() . '/bootcms-help/post-settings.html' ) .
+        esc_url( get_template_directory_uri() . '/bootcms-help/posts-settings.html' ) .
         '" class="help-links" target="_blank">' .
         esc_html__( 'Post Settings', 'bootcms' ) .
         '</a>',
@@ -156,7 +156,7 @@ function help_docs_customize_register( $wp_customize ) {
     'type'        => 'hidden',
     'section'     => 'help_documents',
     'description' => '<a href="' .
-        esc_url( get_template_directory_uri() . '/bootcms-help/homepage_settings.html' ) .
+        esc_url( get_template_directory_uri() . '/bootcms-help/homepage-settings.html' ) .
         '" class="help-links" target="_blank">' .
         esc_html__( 'Homepage Settings', 'bootcms' ) .
         '</a>',
@@ -238,6 +238,14 @@ add_action( 'template_redirect', function() {
 	  $request,
 	  $position + strlen( 'bootcms-help/' )
 	);
+	// Prevent path traversal attacks
+	if ( false !== strpos( $requested_file, '..' ) ) {
+	  return;
+	}
+	// Only allow .html files
+	if ( ! preg_match( '/^[a-zA-Z0-9_\-]+\.html$/', $requested_file ) ) {
+	  return;
+	}
 	wp_safe_redirect(
 	  get_template_directory_uri()
 	  . '/bootcms-help/'

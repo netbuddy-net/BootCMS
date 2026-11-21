@@ -178,7 +178,7 @@ function bootcms_global_simple_styles_customize_register( $wp_customize ) {
 	'label'    => __( 'Display the Logo in the footer.', 'bootcms' ),
   ) );  
 // Navbar Menu
-  $navbar_status = is_active_sidebar( 'bootcms_customised_nav_menu' )
+  $navbar_status = is_active_sidebar( 'customised_nav_menu' )
 	? __( '<span class="framework-nav-text">Widget navigation menu is enabled. The <strong>Customised Nav Menu</strong> widget can be used with any supported framework menu or as a custom menu. The Nav tag is already included as a wrapper, just add classes below.</span>', 'bootcms' )
 	: __( '<span class="bootcms-nav-text"><strong>WordPress Menu</strong> is currently enabled for the main navigation bar. <br>&nbsp;<br>Add a HTML widget to the <strong>Customised Nav Menu</strong> widget area when a custom navigation menu or framework-specific menu needs to be <u>hard-coded</u>.
 </span>', 'bootcms' );
@@ -935,11 +935,11 @@ function bootcms_posts_customize_register( $wp_customize ) {
   ) );
   $wp_customize->add_control( 'bootcms_post_cta_html', array(
     'label'       => __( 'Call to Action code in Single Post', 'bootcms' ),
-    'description' => __( 'Enter HTML/CSS/JS for the Call to Action area shown at the end of the content of a single post. Maximum 1500 characters.', 'bootcms' ),
+    'description' => __( 'Enter HTML/CSS code for the Call to Action area, to be displayed at the end of a single post. To add JavaScript requires <b>administrator privileges</b>; otherwise, use `data-*` attributes with functions defined in the JavaScript editor.', 'bootcms' ),
     'section'     => 'bootcms_post_settings',
     'type'        => 'textarea',
     'input_attrs' => array(
-        'maxlength' => 1500,
+        'maxlength' => 1100,
     ),
   ) );
 }

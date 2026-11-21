@@ -14,7 +14,7 @@ get_header();
 <div class="section-wrapper">
 <?php $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-<main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+<main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
 <?php
 $_404_page_title = get_theme_mod( 'bootcms_404_page_title', '' );
 if ( $_404_page_title ) : ?>
@@ -24,7 +24,7 @@ if ( $_404_page_title ) : ?>
 <?php endif;
 $html_404_page = get_theme_mod( 'bootcms_html_404_page', '' );
 if ( ! empty( $html_404_page ) ) : ?>
-	<div class="A404-content"><?php echo $html_404_page; ?></div>
+	<div class="A404-content"><?php echo wp_kses_post( $html_404_page ); ?></div>
 <?php else : ?>
 <div class="A404-content">
 <p class="A404-paragraph"><strong><?php esc_html_e( 'This is somewhat embarrassing, isn\'t it?', 'bootcms' ); ?></strong></p>

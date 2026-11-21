@@ -82,8 +82,7 @@ function bootcms_document_title_parts( $title ) {
     return array(
         'site'  => get_bloginfo( 'name' ),
         'title' => get_the_title(),
-    );  
-  return $title;
+    );
 }
 add_filter( 'document_title_parts', 'bootcms_document_title_parts' );
 /* Document title separator */
@@ -96,8 +95,7 @@ add_filter( 'document_title_separator', 'bootcms_document_title_separator' );
  */ 
 function bootcms_enqueue_js_scripts() {
   $bootcms_js_dependencies = array();	
-  if ( get_theme_mod( 'bootcms_enable_jquery', false ) ) {
-	wp_enqueue_script( 'jquery',);
+ 	if ( get_theme_mod( 'bootcms_enable_jquery', false ) ) {
 	$bootcms_js_dependencies[] = 'jquery';
   }
   if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -442,11 +440,11 @@ if ( get_theme_mod( 'bootcms_disable_emojis', false ) ) {
    Frameworks
    ========================================================= */
 
-$bootcms_franework_menu_option = get_theme_mod( 'bootcms_css_framework', 'bootcms' );
+$bootcms_framework_menu_option = get_theme_mod( 'bootcms_css_framework', 'bootcms' );
 /*
  * Bootstrap Menu Filters 
  */
-if ($bootcms_franework_menu_option === 'bootstrap' || $bootcms_franework_menu_option === 'bootswatch') {
+if ($bootcms_framework_menu_option === 'bootstrap' || $bootcms_framework_menu_option === 'bootswatch') {
 // 1. Add '.nav-item' to the <li> tags, and '.dropdown' if it has children
 add_filter( 'nav_menu_css_class', 'bootcms_bootstrap5_menu_li_classes', 10, 4 );
 function bootcms_bootstrap5_menu_li_classes( $classes, $item, $args, $depth ) {
@@ -492,7 +490,7 @@ function bootcms_bootstrap5_menu_sub_menu_class( $classes, $args, $depth ) {
 /*
  * Foundation Menu Filters 
  */
-if ($bootcms_franework_menu_option === 'foundation') {
+if ($bootcms_framework_menu_option === 'foundation') {
 // 1. Add the site name at start
 add_filter( 'wp_nav_menu_items', 'bootcms_foundation_menu_item', 10, 2 );
 function bootcms_foundation_menu_item( $items, $args ) {
@@ -540,7 +538,7 @@ function bootcms_foundation6_menu_sub_menu_class( $classes, $args, $depth ) {
 /*
  * Bulma Menu Nav Walker 
  */
-if ($bootcms_franework_menu_option === 'bulma') { 
+if ($bootcms_framework_menu_option === 'bulma') {
   class BootCMS_Bulma_Walker extends Walker_Nav_Menu {
 	/* Start the top-level menu */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
@@ -622,7 +620,7 @@ function bootcms_editor_styles() {
 	
   if ( $bootcms_css_framework === 'bootcms' ) {
 	add_editor_style(
-	  'frameworks/bootcms/2.0/bootcms.css'
+	  'frameworks/bootcms/2.1/bootcms.css'
   );}
   if ( $bootcms_css_framework === 'bootstrap' ) {
 	$bootstrap_version = get_theme_mod( 'bootcms_bootstrap_version', '5.3.8' );
@@ -700,7 +698,7 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 
   $bootcms_logo            = get_theme_mod( 'custom_logo', '' );
   $bootcms_logo_image      = get_theme_mod( 'bootcms_logo_image', false );
-  $footer_logo_image       = get_theme_mod( 'footer_logo_image', false );  
+  $footer_logo_image       = get_theme_mod( 'bootcms_footer_logo_image', false );
    
   $navbar_text_color           = get_theme_mod( 'bootcms_navbar_text_color', '' );
   $navbar_background_color     = get_theme_mod( 'bootcms_navbar_background_color', '' );
@@ -722,9 +720,8 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
   $page_background_color     = get_theme_mod( 'bootcms_page_background_color', '' );
   $page_background_image     = get_theme_mod( 'bootcms_page_background_image', '' ); 
   $page_background_tiles     = get_theme_mod( 'bootcms_page_background_tiles', false );
-  $background_tiles_position = get_theme_mod( 'bootcms_background_tiles_position', 'top-left' );  
-  
-  $main_background_watermark = get_theme_mod( 'bootcms_main_background_watermark', false );
+  $background_tiles_position = get_theme_mod( 'bootcms_background_tiles_position', 'top-left' );
+
   if ( $main_background_watermark && $main_background_image ) {
     $wrmark_metadata = wp_get_attachment_metadata( $main_background_image );
     if ( $wrmark_metadata && ! empty( $wrmark_metadata['width'] ) && ! empty( $wrmark_metadata['height'] ) ) {

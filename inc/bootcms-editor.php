@@ -29,8 +29,12 @@ class BootCMS_Large_Editor_Widget extends WP_Widget {
 	  echo $args['after_title'];
 	}		
 	if ( ! empty( $instance['content'] ) ) {
-	  echo $instance['content'];
-    }
+	    if ( current_user_can( 'unfiltered_html' ) ) {
+	        echo $instance['content'];
+	    } else {
+	        echo wp_kses_post( $instance['content'] );
+	    }
+	}
 	  echo $args['after_widget'];
   }
   public function form( $instance ) {
@@ -473,6 +477,7 @@ add_action( 'admin_enqueue_scripts', function( $hook ) {
   }
     bootcms_large_editor_assets();
 } ); 
+add_action( 'customize_controls_enqueue_scripts', 'bootcms_large_editor_assets' );
 function bootcms_large_editor_style() {
   ?>
   <style>
