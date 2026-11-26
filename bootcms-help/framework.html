@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BootCMS Framework</title>
 	<meta name="description" content="A minimal, vanilla framework that includes HTML, CSS and JavaScript to help build websites quickly and easily.">
-    <link href="../frameworks/bootcms/2.1/bootcms.min.css" rel="stylesheet">
+    <link href="../frameworks/bootcms/2.2/bootcms.css" rel="stylesheet">
 <style>
 /* === CSS classes specific to the page === */
 .header-image > img {
@@ -1638,179 +1638,169 @@ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 	<hr>
 	<div class="typo3">
 	<div>
-	<h3 id="block_pagination">Block Pagination</h3>
-	<p>Ut ut sodales erat. Duis sed faucibus ante. Suspendisse molestie arcu sed ...
-	<nav aria-label="Page navigation">
-	  <ul class="pagination justify-content-center">
-		<li class="page-item active"><a class="page-link" href="#block_pagination">1</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">2</a></li>
-		<li class="page-item disabled"><a class="page-link" href="#block_pagination">3</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">4</a></li>	
-		<li class="page-item"><a class="page-link" href="#block_pagination">5</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">6</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">7</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">8</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">9</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">10</a></li>	
-	  </ul>
-	</nav>
-	</div>
-	<div>
-	<h3>Previous-Next Pagination</h3>	
-	<p>Ut ut sodales erat. Duis sed faucibus ante. Suspendisse molestie arcu sed ...
-	<nav aria-label="Page navigation">
-	  <ul class="pagination previous-next">
-		<li class="page-item active"><a class="page-link" href="#block_pagination">1</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">2</a></li>
-		<li class="page-item disabled"><a class="page-link" href="#block_pagination">3</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">4</a></li>	
-		<li class="page-item"><a class="page-link" href="#block_pagination">5</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">6</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">7</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">8</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">9</a></li>
-		<li class="page-item"><a class="page-link" href="#block_pagination">10</a></li>	
-	  </ul>
-	</nav>	
-	</div>
-	</div>
-	<div>
-	<p class="text-info">There are two ways to implement pagination for split pages: manually, which is a good option when there are only a few pages, or automatically, using a server-side language such as PHP or JavaScript. Pagination consists of an unordered list <b>&lt;ul&gt;</b> inside a <b>&lt;nav&gt;</b> element. Each list item contains a link <b>&lt;a&gt;</b>.</p>
-	<p class="text-info">Two pagination styles are available:</p>
-	<ul class="text-info">
-	<li><b>Block Pagination</b>: The pagination is centred at the bottom of each page. Developers can specify the number of page numbers displayed using the '<b>--pages-visible</b>' CSS variable in the <u>'pagination'</u> class. The default is 3.
-	<li><b>Previous-Next Pagination</b>: Only the "<u>Previous</u>" and "<u>Next</u>" buttons are displayed at opposite ends of the page bottom, with the current page number shown between them.
-	</ul>
-	</div>
-	<div class="typo3">
-	<div>
-	<p class="text-info">The following classes must be observed:</p>
-	<table class="table text-info">
-		<thead>
-		  <tr>
-			<th scope="col">Element</th>
-			<th colspan="2"scope="col">Classes</th>
-		  </tr>
-		</thead>
-		<tbody>	
-		  <tr>
-			<td> </td>
-			<td><b>Block pagination</b></td>
-			<td><b>Previous-Next pagination</b></td>
-		  </tr>
-		  <tr>
-			<th scope="row">ul</th>
-			<td>pagination</td>
-			<td>pagination + previous-next</td>
-		  </tr>	
-		  <tr>
-			<th scope="row">li</th>
-			<td colspan="2">page-item + ('active' for the current page, 'disabled' for pages that cannot be visited).</td>
-		  </tr>
-		  <tr>
-			<th scope="row">a</th>
-			<td colspan="2">page-link</td>
-		  </tr>		  
-		</tbody>
-	  </table>
-	  <pre class="html"><code> &lt;nav aria-label="Page navigation"&gt;
-  &lt;ul class="pagination justify-content-center"&gt;
-   &lt;li class="page-item active"&gt;&lt;a class="page-link" href="page1.html"&gt;1&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page2.html"&gt;2&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item disabled"&gt;&lt;a class="page-link" href="page3.html"&gt;3&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page4.html"&gt;4&lt;/a&gt;&lt;/li&gt;	
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page5.html"&gt;5&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page6.html"&gt;6&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page7.html"&gt;7&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page8.html"&gt;8&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page9.html"&gt;9&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page10.html"&gt;10&lt;/a&gt;&lt;/li&gt;	
+	<h3>Pagination Types</h3>
+	<p>Pagination is usually generated by a program, such as PHP or JavaScript. BootCMS provides styles for several types of pagination. Three of these are provided by WordPress:</p>
+		<ul><li><b>Post Collections</b> (e.g. categories, authors, etc.)</li>
+		<li><b>Single Posts</b> (Previous and Next navigation)</li>
+		<li><b>Split Posts or Pages</b> (dividing a post or page into several parts)</li></ul>
+	<p>A fourth type can be added manually or generated by a program, using the HTML structure and class names defined by Bootstrap's pagination component.</p>
+	<p>For all the above pagination types, the styles are applied automatically, and no additional classes need to be added.</p>
+	<h3>WordPress Pagination Examples</h3>
+	  <h4 id="single-post">Single Post</h4>
+		<nav class="navigation post-navigation" aria-label="Posts">
+			<div class="nav-links">
+				<div class="nav-previous">
+					<a href="#single-post" rel="prev">
+						<span class="nav-subtitle">PREVIOUS POST:</span> Post Three
+					</a>
+				</div>
+				<div class="nav-next">
+					<a href="#single-post" rel="next">
+						<span class="nav-subtitle">NEXT POST:</span> Post Five
+					</a>
+				</div>
+			</div>
+		</nav>
+		<h4 id="post-collections">Post Collections</h4>
+		<nav class="navigation pagination" aria-label="Posts pagination">
+			<div class="nav-links">
+				<a class="prev page-numbers" href="#post-collections">Previous</a>
+				<a class="page-numbers" href="#post-collections">1</a>
+				<span class="page-numbers dots">&hellip;</span>
+				<a class="page-numbers" href="#post-collections">3</a>
+				<span aria-current="page" class="page-numbers current">4</span>
+				<a class="page-numbers" href="#post-collections">5</a>
+				<span class="page-numbers dots">&hellip;</span>
+				<a class="page-numbers" href="#post-collections">10</a>
+				<a class="next page-numbers" href="#post-collections">Next</a>
+			</div>
+		</nav>
+		<h4 id="split-posts" class="mt-4 mb-3">Split Posts or Pages</h4>
+		<p>To split a post or a page in WP enter: &lt;!--nextpage--&gt;.</p>
+		<div class="mb-4 entry-content">
+		<nav class="post-pagination">
+			<div class="nav-links">
+				<span class="pagination-label">Page part: </span>
+				<a href="#split-posts" class="post-page-numbers">1</a>
+				<a href="#split-posts" class="post-page-numbers">2</a>
+				<a href="#split-posts" class="post-page-numbers">3</a>
+				<span class="post-page-numbers current" aria-current="page">4</span>
+				<a href="#split-posts" class="post-page-numbers">5</a>
+				<a href="#split-posts" class="post-page-numbers">6</a>
+				<a href="#split-posts" class="post-page-numbers">7</a>
+			</div>
+		</nav>
+		</div>
+		<h3>Manual Pagination Demo<br><small>(Bootstrap component)</small></h3>
+		<nav aria-label="Page navigation">
+			<ul class="pagination">
+				<li class="page-item disabled">
+					<a class="page-link">Previous</a>
+				</li>
+				<li class="page-item"><a class="page-link" href="#">1</a></li>
+				<li class="page-item"><a class="page-link" href="#">2</a></li>
+				<li class="page-item"><a class="page-link" href="#">3</a></li>
+				<li class="page-item active" aria-current="page">
+					<a class="page-link" href="#">4</a>
+				</li>
+				<li class="page-item"><a class="page-link" href="#">5</a></li>
+				<li class="page-item"><a class="page-link" href="#">6</a></li>
+				<li class="page-item"><a class="page-link" href="#">7</a></li>
+				<li class="page-item">
+					<a class="page-link" href="#">Next</a>
+				</li>
+			</ul>
+		</nav>
+		<pre class="html"><code> &lt;nav aria-label="Page navigation"&gt;
+  &lt;ul class="pagination"&gt;
+   &lt;li class="page-item"&gt;
+    &lt;span class="page-link"&gt;Previous&lt;/span&gt;
+   &lt;/li&gt;
+   &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+   &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+   &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+   &lt;li class="page-item active" aria-current="page"&gt;
+    &lt;span class="page-link"&gt;4&lt;/span&gt;
+   &lt;/li&gt;
+   &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;5&lt;/a&gt;&lt;/li&gt;
+   &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;6&lt;/a&gt;&lt;/li&gt;
+   &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;7&lt;/a&gt;&lt;/li&gt;
+   &lt;li class="page-item"&gt;
+    &lt;a class="page-link" href="#"&gt;Next&lt;/a&gt;
+   &lt;/li&gt;
   &lt;/ul&gt;
- &lt;/nav&gt;</code></pre>
+ &lt;/nav&gt; </code></pre>
+		<p>The above HTML can also be generated dynamically by a PHP or JavaScript program.</p>
 	</div>
 	<div>
-	<p class="text-info">The following JavaScript is required to generate the dynamic pagination.</p>
-	<pre style="height:20em;"><code> document.querySelectorAll('.pagination').forEach(p => {
-  const previousNext = p.classList.contains('previous-next');
-  const prev = document.createElement('li');
-  prev.className = 'page-item';
-  prev.innerHTML = `&lt;a class="page-link" href="#" aria-label="Previous"&gt;
-   ${previousNext ? 'Previous' : '&lt;span aria-hidden="true"&gt;&amp;laquo;&lt;/span&gt;'} &lt;/a&gt;`;
-  const next = prev.cloneNode(true);
-  next.querySelector('a').innerHTML = previousNext ? 'Next' : '&lt;span aria-hidden="true"&gt;&amp;raquo;&lt;/span&gt;';
-  next.querySelector('a').setAttribute('aria-label', 'Next');
-  if (!previousNext) {
-   prev.querySelector('a').dataset.pageStep = '-1';
-  next.querySelector('a').dataset.pageStep = '1'; }
-  p.prepend(prev);
-  p.append(next);
-  const dotsBefore = document.createElement('li');
-  dotsBefore.className = 'page-item';
-  dotsBefore.innerHTML = '&lt;span class="page-link"&gt;…&lt;/span&gt;';
-  const dotsAfter = dotsBefore.cloneNode(true);
-  const pages = [...p.querySelectorAll('.page-item')] .filter(li => /^\d+$/.test(li.textContent.trim()));
-  const count = +getComputedStyle(p) .getPropertyValue('--pages-visible').trim() || 3;
-  let start = Math.max(0, Math.min(
-   pages.findIndex(li => li.classList.contains('active')) - Math.floor(count / 2),
-   pages.length - count ));
-  function show() {
-   if (previousNext) {
-    const items = [...p.querySelectorAll('.page-item')] .filter(li => li !== prev && li !== next);
-    const current = items.findIndex(li => li.classList.contains('active'));
-    if (current < 0) return;
-    const findPage = (step) => {
-     for (let i = current + step; i >= 0 && i < items.length; i += step) {
-      const a = items[i].querySelector('a');
-      if (a && !items[i].classList.contains('disabled')) return a; }
-    return null; };
-    const before = findPage(-1);
-    const after = findPage(1);
-    const prevLink = prev.querySelector('a');
-    const nextLink = next.querySelector('a');
-    prev.classList.toggle('disabled', !before);
-    next.classList.toggle('disabled', !after);
-    prevLink.setAttribute('aria-disabled', String(!before));
-    nextLink.setAttribute('aria-disabled', String(!after));	
-    if (before) prevLink.href = before.href;
-    if (after) nextLink.href = after.href;
-    items.forEach(li => {
-     li.style.display = li === items[current] ? '' : 'none'; });
-    prev.style.display = '';
-    next.style.display = '';
-   } else {
-    pages.forEach((li, i) =>
-     li.style.display = i >= start && i < start + count ? '' : 'none' );
-    dotsBefore.remove();
-    dotsAfter.remove();
-    if (start > 0) pages[start].before(dotsBefore);
-    if (start + count < pages.length)
-    pages[start + count - 1].after(dotsAfter);
-    prev.classList.toggle('disabled', start === 0);
-    next.classList.toggle('disabled', start + count >= pages.length);
-    prev.querySelector('a').setAttribute('aria-disabled', start === 0);
-    next.querySelector('a').setAttribute('aria-disabled', start + count >= pages.length); }
-  p.style.display = 'flex'; }
-  if (!previousNext) {
-   p.querySelectorAll('[data-page-step]').forEach(a =>
-    a.addEventListener('click', e => {
-     e.preventDefault();
-     if (a.getAttribute('aria-disabled') === 'true') return;
-     start = Math.max(0, Math.min(
-     start + (+a.dataset.pageStep) * count,
-     pages.length - count ));
-     show(); })
-  ); }
-  show();
-});	</code></pre>
-	<p class="text-info">Example of <i>previous-next</i> pagination.</p>
-	<pre class="html"><code> &lt;nav aria-label="Page navigation"&gt;
-  &lt;ul class="pagination  previous-next"&gt;
-   &lt;li class="page-item active"&gt;&lt;a class="page-link" href="page1.html"&gt;1&lt;/a&gt;&lt;/li&gt;
-   &lt;li class="page-item"&gt;&lt;a class="page-link" href="page2.html"&gt;2&lt;/a&gt;&lt;/li&gt;
-   ......
-	</code></pre>
+	<h3>Manual Pagination JavaScript</h3>
+    <pre><code> function bootcmsPagination() {
+ document.querySelectorAll('ul.pagination').forEach(function (pagination) {
+  pagination.querySelectorAll('.pagination-ellipsis').forEach(function (item) {
+   item.remove(); });
+  const items = Array.from(pagination.children);
+  if (items.length &lt; 3) return;
+  const previous = items[0];
+  const next = items[items.length - 1];
+  const pages = items.slice(1, -1);
+  const activeIndex = pages.findIndex(function (item) {
+   return item.classList.contains('active'); });
+  if (activeIndex === -1) return;
+  const start = Math.max(
+   0, Math.min(activeIndex - 1, pages.length - 3) );
+  const end = Math.min(start + 3, pages.length);
+  pages.forEach(function (page, index) {
+   page.hidden = index &lt; start || index >= end; });
+  function createEllipsis() {
+   const item = document.createElement('li');
+   item.className = 'page-item disabled pagination-ellipsis';
+   const span = document.createElement('span');
+   span.className = 'page-link';
+   span.textContent = '…';
+   item.appendChild(span);
+   return item; }
+  function setControl(item, target) {
+   let link = item.querySelector('.page-link');
+   if (!target) {
+    if (link.tagName === 'A') {
+     const span = document.createElement('span');
+     span.className = 'page-link';
+     span.textContent = link.textContent;
+    link.replaceWith(span); }
+    item.classList.add('disabled');
+   return; }
+   if (link.tagName === 'SPAN') {
+    const anchor = document.createElement('a');
+    anchor.className = 'page-link';
+    anchor.textContent = link.textContent;
+    link.replaceWith(anchor);
+    link = anchor; }
+   link.href = target.href;
+  item.classList.remove('disabled'); }
+  setControl(
+   previous,
+   activeIndex &gt; 0
+   ? pages[activeIndex - 1].querySelector('a.page-link')
+   : null );
+  setControl(
+   next,
+   activeIndex &lt; pages.length - 1
+   ? pages[activeIndex + 1].querySelector('a.page-link')
+   : null );
+   const output = [previous];
+   if (start &gt; 0) {
+    output.push(createEllipsis()); }
+   output.push(...pages);
+   if (end &lt; pages.length) {
+    output.push(createEllipsis()); }
+   output.push(next);
+   pagination.replaceChildren(...output);
+  });
+ }
+ document.addEventListener('DOMContentLoaded', bootcmsPagination); </code></pre>
 	</div>
 	</div>
+
 	<h2>Spinners & Progress</h2>
 	<hr>	
 	<div class="typo3">
@@ -2557,8 +2547,65 @@ verticalButton.addEventListener('click', () => {
     verticalStep++;
     updateVerticalStepper(verticalStep);
 });
+// Manual Pagination Demo ===================== /
+document.addEventListener('DOMContentLoaded', function () {
+	document.querySelectorAll('ul.pagination').forEach(function (pagination) {
+
+		pagination.addEventListener('click', function (event) {
+
+			const link = event.target.closest('a.page-link');
+
+			if (!link || !pagination.contains(link)) return;
+
+			event.preventDefault();
+
+			const item = link.closest('.page-item');
+
+			if (!item || item.classList.contains('disabled')) return;
+
+			const items = Array.from(pagination.children);
+			const pages = items.filter(function (element) {
+				return element.querySelector('a.page-link, span.page-link') &&
+						/^\d+$/.test(element.querySelector('.page-link').textContent.trim());
+			});
+
+			const currentIndex = pages.findIndex(function (page) {
+				return page.classList.contains('active');
+			});
+
+			if (currentIndex === -1) return;
+
+			let newIndex = currentIndex;
+
+			if (item === items[0]) {
+				newIndex--;
+			} else if (item === items[items.length - 1]) {
+				newIndex++;
+			} else {
+				newIndex = pages.indexOf(item);
+			}
+
+			if (newIndex < 0 || newIndex >= pages.length) return;
+
+			pages.forEach(function (page, index) {
+				page.classList.toggle('active', index === newIndex);
+
+				if (index === newIndex) {
+					page.setAttribute('aria-current', 'page');
+				} else {
+					page.removeAttribute('aria-current');
+				}
+			});
+
+			bootcmsPagination();
+
+		});
+
+	});
+
+});
 	</script>
-	<script src="../frameworks/bootcms/2.1/bootcms.min.js"></script>
+	<script src="../frameworks/bootcms/2.2/bootcms.js"></script>
 <svg style="display:none" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><symbol id="bootcms-img" viewBox="0 0 100 75"><image x="-.0317" y=".0238" width="100" height="75" image-rendering="optimizeQuality" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADhCAYAAAByfIirAAAA7mVYSWZJSSoACAAAAAoAAAEEAAEA
 AAAsAQAAAQEEAAEAAADhAAAAAgEDAAMAAACGAAAAEgEDAAEAAAABAAAAGgEFAAEAAACMAAAAGwEF
 AAEAAACUAAAAKAEDAAEAAAACAAAAMQECAAsAAACcAAAAMgECABQAAACoAAAAaYcEAAEAAAC8AAAA

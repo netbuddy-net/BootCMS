@@ -5,7 +5,7 @@ Author: NetBuddy.net
 Author URI: https://netbuddy.net
 Description: Lightweight, easy to use and flexible classic WordPress theme for beginners and advanced website creators. Provides a clean, flexible foundation with no unnecessary code, while making it easy to add CSS and JS frameworks or libraries as needed.
 Tags: custom-colors, custom-menu, custom-background, custom-header, custom-logo, editor-style, featured-images, full-width-template, grid-layout, footer-widgets, one-column, right-sidebar, rtl-language-support, theme-options, threaded-comments, translation-ready
-Version: 2.1
+Version: 2.2
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4 or later
@@ -66,6 +66,9 @@ Copyright: (C) 2014–2026 NetBuddy.Net
     display: block;
     text-align: center;
     font-size: 0.875em;
+}
+.bypostauthor {
+    color: #00613C;
 }
 
 /* Additional BootCMS classes */

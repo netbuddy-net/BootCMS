@@ -4,7 +4,7 @@
  * comments.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
 
   if ( post_password_required() ) {

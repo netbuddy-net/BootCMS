@@ -4,7 +4,7 @@
  * archive.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
 
 get_header();
@@ -15,7 +15,7 @@ get_header();
 <?php
   $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-  <main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+  <main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
   <h2 id="archive-title"><?php the_archive_title(); ?></h2>
   <?php if ( have_posts() ) :
 	while ( have_posts() ) : the_post(); ?>
@@ -137,16 +137,20 @@ get_header();
 	  $cta_html = get_theme_mod( 'bootcms_post_cta_html', '' );
 	  if ( ! empty( $cta_html ) ) : ?>
 	  <hr id="cta-hr">	  
-	<?php	echo wp_kses_post( $cta_html );
+	<?php	echo $cta_html;
 	  endif; ?>	
 	</div>	
 	<!-- the pagination -->
-	  <?php the_posts_navigation(); ?>
+	<?php the_posts_pagination(); ?>
 	<?php else : ?>
 	<p><?php esc_html_e( 'No posts found.', 'bootcms' ); ?></p>
 	<?php endif; ?>
   </main>
-  
+<?php if ( is_active_sidebar( 'posts-sidebar' ) ) : ?>
+<aside class="posts-sidebar" aria-label="Posts sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
+  <?php dynamic_sidebar( 'posts-sidebar' ); ?>
+</aside>
+<?php endif; ?>
 <?php if ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
 <aside class="right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
   <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>

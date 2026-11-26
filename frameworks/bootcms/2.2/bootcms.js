@@ -1,5 +1,5 @@
 /*!
- * BootCMS Vanilla Framework v2.1 
+ * BootCMS Vanilla Framework v2.2
  * URI https://netbuddy.net
  * Copyright 2026 Netbuddy.Net
  * Licensed under MIT 
@@ -10,7 +10,7 @@ document.querySelectorAll('.navbar-toggle').forEach(button => {
   button.addEventListener('click', () => {
     const menu = button.parentElement.nextElementSibling;
     const open = menu.classList.toggle('is-open');
-    button.setAttribute('aria-expanded', open);
+    button.setAttribute('aria-expanded', String(open));
   });
 });
 document.querySelectorAll('.bootcms-navbar .menu-item-has-children > a[href="#"]')
@@ -139,98 +139,75 @@ document.querySelectorAll(".form-scale").forEach(function(wrapper) {
 });	
 
 //  Pagination  =========================== /
-document.querySelectorAll('.pagination').forEach(p => {
-const previousNext = p.classList.contains('previous-next');
-const prev = document.createElement('li');
-prev.className = 'page-item';
-prev.innerHTML = `<a class="page-link" href="#" aria-label="Previous">
-    ${previousNext ? 'Previous' : '<span aria-hidden="true">&laquo;</span>'} </a>`;
-const next = prev.cloneNode(true);
-next.querySelector('a').innerHTML = previousNext
-    ? 'Next'
-    : '<span aria-hidden="true">&raquo;</span>';
-next.querySelector('a').setAttribute('aria-label', 'Next');
-if (!previousNext) {
-    prev.querySelector('a').dataset.pageStep = '-1';
-    next.querySelector('a').dataset.pageStep = '1';
-}
-p.prepend(prev);
-p.append(next);
-    const dotsBefore = document.createElement('li');
-    dotsBefore.className = 'page-item';
-    dotsBefore.innerHTML = '<span class="page-link">…</span>';
-    const dotsAfter = dotsBefore.cloneNode(true);
-    const pages = [...p.querySelectorAll('.page-item')]
-        .filter(li => /^\d+$/.test(li.textContent.trim()));
-    const count = +getComputedStyle(p)
-        .getPropertyValue('--pages-visible').trim() || 5;
-    let start = Math.max(0, Math.min(
-        pages.findIndex(li => li.classList.contains('active')) -
-            Math.floor(count / 2),
-        pages.length - count
-    ));
-    function show() {
-if (previousNext) {
-    const items = [...p.querySelectorAll('.page-item')]
-    .filter(li => li !== prev && li !== next);
-    const current = items.findIndex(li => li.classList.contains('active'));
-    if (current < 0) return;
-    const findPage = (step) => {
-        for (let i = current + step; i >= 0 && i < items.length; i += step) {
-            const a = items[i].querySelector('a');
-            if (a && !items[i].classList.contains('disabled')) return a;
-        }
-        return null;
-    };
-    const before = findPage(-1);
-    const after = findPage(1);
-    const prevLink = prev.querySelector('a');
-    const nextLink = next.querySelector('a');
-    prev.classList.toggle('disabled', !before);
-    next.classList.toggle('disabled', !after);
-    prevLink.setAttribute('aria-disabled', String(!before));
-    nextLink.setAttribute('aria-disabled', String(!after));	
-    if (before) prevLink.href = before.href;
-    if (after) nextLink.href = after.href;
-    items.forEach(li => {
-        li.style.display = li === items[current] ? '' : 'none';
+function bootcmsPagination() {
+  document.querySelectorAll('ul.pagination').forEach(function (pagination) {
+      pagination.querySelectorAll('.pagination-ellipsis').forEach(function (item) {
+          item.remove();
+      });
+    const items = Array.from(pagination.children);
+    if (items.length < 3) return;
+    const previous = items[0];
+    const next = items[items.length - 1];
+    const pages = items.slice(1, -1);
+    const activeIndex = pages.findIndex(function (item) {
+     return item.classList.contains('active'); });
+    if (activeIndex === -1) return;
+    const start = Math.max(
+      0, Math.min(activeIndex - 1, pages.length - 3) );
+        const end = Math.min(start + 3, pages.length);
+    pages.forEach(function (page, index) {
+      page.hidden = index < start || index >= end;
     });
-    prev.style.display = '';
-    next.style.display = '';
-} else {
-            pages.forEach((li, i) =>
-                li.style.display =
-                    i >= start && i < start + count ? '' : 'none'
-            );
-            dotsBefore.remove();
-            dotsAfter.remove();
-            if (start > 0) pages[start].before(dotsBefore);
-            if (start + count < pages.length)
-                pages[start + count - 1].after(dotsAfter);
-            prev.classList.toggle('disabled', start === 0);
-            next.classList.toggle('disabled', start + count >= pages.length);
-            prev.querySelector('a').setAttribute('aria-disabled', start === 0);
-            next.querySelector('a').setAttribute('aria-disabled', start + count >= pages.length);
-        }
-        p.style.display = 'flex';
+    function createEllipsis() {
+      const item = document.createElement('li');
+      item.className = 'page-item disabled pagination-ellipsis';
+      const span = document.createElement('span');
+      span.className = 'page-link';
+      span.textContent = '…';
+      item.appendChild(span);
+    return item; }
+    function setControl(item, target) {
+       let link = item.querySelector('.page-link');
+       if (!target) {
+         if (link.tagName === 'A') {
+           const span = document.createElement('span');
+           span.className = 'page-link';
+           span.textContent = link.textContent;
+           link.replaceWith(span); }
+         item.classList.add('disabled');
+       return; }
+       if (link.tagName === 'SPAN') {
+         const anchor = document.createElement('a');
+         anchor.className = 'page-link';
+         anchor.textContent = link.textContent;
+         link.replaceWith(anchor);
+         link = anchor;
+       }
+       link.href = target.href;
+       item.classList.remove('disabled');
     }
-    if (!previousNext) {
-        p.querySelectorAll('[data-page-step]').forEach(a =>
-            a.addEventListener('click', e => {
-                e.preventDefault();
-                if (a.getAttribute('aria-disabled') === 'true') return;
-
-                start = Math.max(0, Math.min(
-                    start + (+a.dataset.pageStep) * count,
-                    pages.length - count
-                ));
-                show();
-            })
-        );
-    }
-    show();
-});
-
+    setControl(
+      previous,
+      activeIndex > 0
+      ? pages[activeIndex - 1].querySelector('a.page-link')
+      : null
+    );
+    setControl(
+      next,
+      activeIndex < pages.length - 1
+      ? pages[activeIndex + 1].querySelector('a.page-link')
+      : null );
+    const output = [previous];
+    if (start > 0) {
+      output.push(createEllipsis()); }
+    output.push(...pages);
+    if (end < pages.length) {
+      output.push(createEllipsis()); }
+     output.push(next);
+     pagination.replaceChildren(...output);
+  });
+}
+document.addEventListener('DOMContentLoaded', bootcmsPagination);
 // Stepper  ========================== /
 function updateStepper(currentStep) {
   const steps = document.querySelectorAll('#dynamic-stepper .step');

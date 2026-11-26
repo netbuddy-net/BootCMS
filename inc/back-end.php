@@ -4,7 +4,7 @@
  * inc/back-end.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly 
 /* ========================================================
@@ -736,7 +736,17 @@ function bootcms_advanced_settings_customize_register( $wp_customize ) {
   ) );
   $wp_customize->add_control( 'bootcms_disable_block_editor', array(
 	'label'       => __( 'Disable Block Editor', 'bootcms' ),
-	'description' => __( 'Disable the WordPress Block Editor and its front-end block styles.', 'bootcms' ),
+	'description' => __( 'Disable the WordPress Block Editor.', 'bootcms' ),
+	'section'     => 'bootcms_advanced_settings',
+	'type'        => 'checkbox',
+  ) );
+  $wp_customize->add_setting( 'bootcms_disable_block_styles', array(
+	'default'           => false,
+	'sanitize_callback' => 'wp_validate_boolean',
+  ) );
+  $wp_customize->add_control( 'bootcms_disable_block_styles', array(
+	'label'       => __( 'Disable Block Styles', 'bootcms' ),
+	'description' => __( 'Disable WordPress Front-end Block Styles.', 'bootcms' ),
 	'section'     => 'bootcms_advanced_settings',
 	'type'        => 'checkbox',
   ) );  

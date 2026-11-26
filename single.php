@@ -4,7 +4,7 @@
  * single.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
 
 get_header();
@@ -15,7 +15,7 @@ get_header();
 <?php
   $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-  <main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+  <main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
 	<?php if ( have_posts() ) :
 	  while ( have_posts() ) : the_post(); ?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?> >
@@ -101,33 +101,29 @@ get_header();
 			echo '</figure>';
 		  } ?>
 		  <div class="entry-content">
- 		<?php 
+ 		<?php
  		$current_page = (int) $wp_query->get( 'page' );
- 		$paginated = wp_link_pages( array( 'echo' => 0 ) );
- 		if ( $current_page > 1 ) { ?>
- 		<p class="post-continuation"><?php echo esc_html__( '... more', 'bootcms' ); ?></p>
- 		<?php }			
- 		the_content();			
- 		if ( ! empty( $paginated ) ) { ?>
- 		<p class="post-continuation"><?php echo esc_html__( 'more ...', 'bootcms' ); ?></p>
- 		<?php }	?>
+        $paginated = wp_link_pages( array(
+                'before' => '<nav class="post-pagination"><div class="nav-links"><span class="pagination-label">Post part: </span>',
+                'after'  => '</div></nav>',
+                'echo'   => 0,
+        ) ); ?>
+        <div class="entry-content<?php echo ( $current_page > 1 ) ? ' continued-content' : ''; ?>">
+ 		<?php the_content();
+        global $page, $numpages;
+        if ( ! empty( $paginated ) && $page < $numpages ) { ?>
+            <p class="post-continuation"><?php echo wp_kses_post( __( '<small><i>to be continued ...</i></small>', 'bootcms' ) ); ?></p>
+        <?php }
+        echo $paginated; ?>
 		  </div>
 		  <div id="call2action">
 			<?php
 			  $cta_html = get_theme_mod( 'bootcms_post_cta_html', '' );
 			  if ( ! empty( $cta_html ) ) :
-				echo wp_kses_post( $cta_html );
+				echo $cta_html;
 			  endif; 
 			?>		
-		  </div>		  
-		  <?php
-			wp_link_pages(
-			  array(
-				'before' => '<div class="page-links">' . esc_html__( 'PAGES:', 'bootcms' ),
-				'after'  => '</div>',
-			  )
-			);
-		  ?>
+		  </div>
 		</article>
 		<?php the_post_navigation(
 		  array(
@@ -139,7 +135,11 @@ get_header();
 	  <?php endwhile; ?>
 	<?php endif; ?>
 </main>
-
+<?php if ( is_active_sidebar( 'posts-sidebar' ) ) : ?>
+<aside class="posts-sidebar" aria-label="Posts sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
+  <?php dynamic_sidebar( 'posts-sidebar' ); ?>
+</aside>
+<?php endif; ?>
 <?php if ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
 <aside class="right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
   <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>

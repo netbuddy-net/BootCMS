@@ -4,7 +4,7 @@
  * footer.php 
  * @link https://github.com/netbuddy-net/BootCMS
  * @package bootcms
- * @since bootcms 2.1
+ * @since bootcms 2.2
  */
 ?>
 <?php $footer_tag_classes = get_theme_mod( 'bootcms_footer_tag_classes', '' ); ?>

@@ -4,7 +4,7 @@
  * bootcms-help/help.php 
  * @link https://github.com/netbuddy-net/BootCMS
  * @package bootcms
- * @since bootcms 2.1
+ * @since bootcms 2.2
  */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly 
 /* ========================================================

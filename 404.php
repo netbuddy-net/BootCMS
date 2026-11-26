@@ -4,7 +4,7 @@
  * 404.php 
  * @link https://github.com/netbuddy-net/BootCMS
  * @package bootcms
- * @since bootcms 2.1
+ * @since bootcms 2.2
  */
  
 get_header(); 
@@ -14,7 +14,7 @@ get_header();
 <div class="section-wrapper">
 <?php $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-<main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+<main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
 <?php
 $_404_page_title = get_theme_mod( 'bootcms_404_page_title', '' );
 if ( $_404_page_title ) : ?>

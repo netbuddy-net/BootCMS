@@ -3,5 +3,5 @@
  * js/script.js
  * @link https://github/...
  * @package bootcms 2
- * @since bootcms 2.1
+ * @since bootcms 2.2
  */

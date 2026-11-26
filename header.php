@@ -4,7 +4,7 @@
  * header.php 
  * @link https://github.com/netbuddy-net/BootCMS
  * @package bootcms
- * @since bootcms 2.1
+ * @since 2.2
  */
 ?>
 <!DOCTYPE html>

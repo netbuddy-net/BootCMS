@@ -4,7 +4,7 @@
  * inc/bootcms-editor.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 /* =========================================================
@@ -258,7 +258,6 @@ $(document).on('click', '.bootcms-global-javascript-load', function() {
 });
 
 $(document).on('click', '.bootcms-global-javascript-save', function() {
-	console.log('Global JavaScript Save clicked');
   var content = window.bootcmsEditor.codemirror.getValue();
 
   $.post(bootcmsEditorAjax.url, {
@@ -433,7 +432,6 @@ function bootcms_output_custom_javascript() {
 }
 add_action( 'wp_footer', 'bootcms_output_custom_javascript', 100 );
 
-
 function bootcms_large_editor_assets() {
   $settings = wp_enqueue_code_editor(
 	array(
@@ -450,7 +448,7 @@ function bootcms_large_editor_assets() {
   wp_add_inline_script(
 	'code-editor',
 	sprintf(
-	  'jQuery(function($) {							
+	  'jQuery(function($) {					
 		var bootcmsEditor = window.bootcmsEditor = wp.codeEditor.initialize(
 		  "bootcms-large-editor",
 		  %s
@@ -476,8 +474,7 @@ add_action( 'admin_enqueue_scripts', function( $hook ) {
         return;
   }
     bootcms_large_editor_assets();
-} ); 
-add_action( 'customize_controls_enqueue_scripts', 'bootcms_large_editor_assets' );
+} );
 function bootcms_large_editor_style() {
   ?>
   <style>

@@ -4,11 +4,27 @@
  * functions.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
  
 /* Disable the block widget editor (fixes errors) */
-add_filter( 'use_widgets_block_editor', '__return_false' ); 
+add_filter( 'use_widgets_block_editor', '__return_false' );
+/* Hide the login name in nicename - use display name instead. */
+add_filter( 'wp_pre_insert_user_data', function ( $data, $update, $user_id ) {
+    $slug = sanitize_title( $data['display_name'] );
+    // Display name is empty or is just the login: don't use it
+    if ( ! $slug || $slug === sanitize_title( $data['user_login'] ) ) {
+        return $data;
+    }
+    // Keep it unique (the core uniqueness check runs before this filter)
+    $base   = $slug;
+    $suffix = 2;
+    while ( ( $other = get_user_by( 'slug', $slug ) ) && (int) $other->ID !== (int) $user_id ) {
+        $slug = $base . '-' . $suffix++;
+    }
+    $data['user_nicename'] = mb_substr( $slug, 0, 50 ); // column limit is 50
+    return $data;
+}, 10, 3 );
 /*
  * Theme Setup
  */
@@ -59,8 +75,8 @@ function bootcms_setup() {
   add_theme_support( 'responsive-embeds' );
   // Enable the Wide Width and Full Width alignment options in block editor
   add_theme_support( 'align-wide' ); 
-  // Add support for WP frontend styling for blocks - not used
-     /* add_theme_support( 'wp-block-styles' ); */
+  // Add support for WP frontend styling for blocks
+  add_theme_support( 'wp-block-styles' );
   // Rename WP Background Image section
   function bootcms_rename_background_section( $wp_customize ) {
     $wp_customize->get_section( 'background_image' )->title = __( 'Body Background Image', 'bootcms' ); }
@@ -136,13 +152,13 @@ function bootcms_enqueue_js_scripts() {
   if ( $bootcms_css_framework === 'bootcms' ) {
 	wp_enqueue_style(
 	  'bootcms-bootcms',
-	  get_template_directory_uri() . '/frameworks/bootcms/2.1/bootcms.min.css',
+	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.css',
 	  array(),
 	  '2.1'
   ); 
 	wp_enqueue_script(
 	  'bootcms-bootstrap',
-	  get_template_directory_uri() . '/frameworks/bootcms/2.1/bootcms.min.js',
+	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.js',
 	  $bootcms_js_dependencies, '2.1', true
     );}
 // Bootstrap 
@@ -319,7 +335,16 @@ function bootcms_widgets_init() {
 	'after_widget'  => '',
 	'before_title'  => '<h2 class="title-widget-footer-right">',
 	'after_title'   => '</h2>'
-  ) );  
+  ) );
+  register_sidebar( array(
+    'name'          => __( 'Posts Sidebar', 'bootcms' ),
+    'id'            => 'posts-sidebar',
+    'description'   => __( 'Widgets displayed with posts.', 'bootcms' ),
+    'before_widget' => '',
+    'after_widget'  => '',
+    'before_title'  => '<h2 class="widget-title-posts">',
+    'after_title'   => '</h2>'
+  ) );
 }
 add_action( 'widgets_init', 'bootcms_widgets_init' );
 /* Link to Back End Code ------------------------------- */
@@ -396,7 +421,9 @@ add_action( 'save_post_page', 'bootcms_add_page_fields', 10, 3 );
  */
 if ( get_theme_mod( 'bootcms_disable_block_editor', false ) ) {
 // Disable the Block Editor in the back end
-	add_filter( 'use_block_editor_for_post', '__return_false' );
+	add_filter( 'use_block_editor_for_post', '__return_false' );	
+}
+if ( get_theme_mod( 'bootcms_disable_block_styles', false ) ) {
 // Remove global styles and block layouts from the front end
 function bootcms_disable_global_styles() {
     remove_action('wp_enqueue_scripts', 'wp_enqueue_global_styles');
@@ -405,9 +432,9 @@ function bootcms_disable_global_styles() {
 add_action('init', 'bootcms_disable_global_styles');
 // Dequeue the core Gutenberg block library styles
 function bootcms_dequeue_block_styles() {
-    wp_dequeue_style('wp-block-library');        // WordPress core block styles
-    wp_dequeue_style('wp-block-library-theme');  // WordPress core block theme styles
-    wp_dequeue_style('global-styles');            // Inline global styles fallback
+    wp_dequeue_style('wp-block-library'); 
+    wp_dequeue_style('wp-block-library-theme');
+    wp_dequeue_style('global-styles');
 	wp_dequeue_style( 'wp-block-paragraph' );
 }
 add_action('wp_enqueue_scripts', 'bootcms_dequeue_block_styles', 100);
@@ -611,6 +638,16 @@ if ($bootcms_framework_menu_option === 'bulma') {
   add_action( 'wp_footer', 'bootcms_bulma_scripts' );
 }
 
+/* Redirect /bootcms-help/ to the website root */
+function bootcms_help_redirect() {
+    $request_path = untrailingslashit( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) );
+    $help_path = untrailingslashit( wp_parse_url( home_url( '/bootcms-help/' ), PHP_URL_PATH ) );
+    if ( $request_path === $help_path ) {
+        wp_safe_redirect( get_template_directory_uri() . '/bootcms-help/' );
+    exit; }
+}
+add_action( 'template_redirect', 'bootcms_help_redirect' );
+
 /* =========================================================
    Frontend Styles for Gutenberg editor
    ========================================================= */
@@ -643,7 +680,131 @@ function bootcms_editor_styles() {
 }
 add_action( 'after_setup_theme', 'bootcms_editor_styles' );
 
+/**
+ * Get a public author slug based on the display name.
+ */
+function bootcms_get_public_author_slug( $user ) {
+    static $slugs = null;
 
+    if ( is_numeric( $user ) ) {
+        $user = get_userdata( $user );
+    }
+
+    if ( ! is_object( $user ) || empty( $user->ID ) ) {
+        return '';
+    }
+
+    if ( null === $slugs ) {
+        $slugs = array();
+        $groups = array();
+
+        $users = get_users( array(
+                'fields' => array( 'ID', 'display_name' ),
+                'number' => -1,
+        ) );
+
+        foreach ( $users as $item ) {
+            $base = sanitize_title( $item->display_name );
+
+            if ( '' === $base ) {
+                $base = 'author';
+            }
+
+            $groups[ $base ][] = (int) $item->ID;
+        }
+
+        foreach ( $groups as $base => $ids ) {
+            foreach ( $ids as $id ) {
+                $slugs[ $id ] = ( count( $ids ) > 1 )
+                        ? $base . '-' . $id
+                        : $base;
+            }
+        }
+    }
+
+    return isset( $slugs[ $user->ID ] )
+            ? $slugs[ $user->ID ]
+            : '';
+}
+
+/**
+ * Generate author URLs using the public author slug.
+ */
+function bootcms_filter_author_link( $link, $author_id, $author_nicename ) {
+    global $wp_rewrite;
+
+    if ( ! $wp_rewrite->get_author_permastruct() ) {
+        return $link;
+    }
+
+    $slug = bootcms_get_public_author_slug( $author_id );
+
+    if ( '' === $slug ) {
+        return $link;
+    }
+
+    $trailing_slash = ( '/' === substr( $link, -1 ) );
+
+    $replacement = '/' . rawurlencode( $slug );
+
+    if ( $trailing_slash ) {
+        $replacement .= '/';
+    }
+
+    return preg_replace( '#/[^/]+/?$#', $replacement, $link );
+}
+add_filter( 'author_link', 'bootcms_filter_author_link', 10, 3 );
+
+
+/**
+ * Resolve public author slugs to their corresponding user IDs.
+ */
+function bootcms_resolve_author_slug( $query_vars ) {
+    if ( empty( $query_vars['author_name'] ) ) {
+        return $query_vars;
+    }
+
+    $requested_slug = sanitize_title(
+            wp_unslash( $query_vars['author_name'] )
+    );
+
+    $users = get_users( array(
+            'fields' => array( 'ID', 'display_name' ),
+            'number' => -1,
+    ) );
+
+    foreach ( $users as $user ) {
+        if ( bootcms_get_public_author_slug( $user ) === $requested_slug ) {
+            $query_vars['author'] = (int) $user->ID;
+            unset( $query_vars['author_name'] );
+
+            return $query_vars;
+        }
+    }
+
+    // Do not allow the original login-derived author slug.
+    unset( $query_vars['author_name'] );
+    $query_vars['error'] = '404';
+
+    return $query_vars;
+}
+add_filter( 'request', 'bootcms_resolve_author_slug' );
+
+/**
+ * Use the public author slug in REST API user responses.
+ */
+function bootcms_filter_rest_author_slug( $response, $user, $request ) {
+    if ( isset( $response->data['slug'] ) ) {
+        $slug = bootcms_get_public_author_slug( $user );
+
+        if ( '' !== $slug ) {
+            $response->data['slug'] = $slug;
+        }
+    }
+
+    return $response;
+}
+add_filter( 'rest_prepare_user', 'bootcms_filter_rest_author_slug', 10, 3 );
 
 /* =========================================================
    BootCMS Simple Styles - Dynamic CSS
@@ -663,7 +824,6 @@ function bootcms_header_image_ratio() {
 }
 /* Get class names for header */
 function bootcms_header_class($header_image_id, $header_image_background, $hd_image_ratio) {
-  $hdimg_ratio = bootcms_header_image_ratio();
   $hd_image = ( $header_image_id && ! $header_image_background );
   $hd_sidebar = is_active_sidebar( 'header-sidebar' );  
   if ( ! $hd_image && ! $hd_sidebar ) {
@@ -909,7 +1069,7 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 	  background-position: center;
 	  background-repeat: no-repeat;
 	  <?php else : ?>
-background-position: <?php echo $background_tiles_position === 'center' ? 'center center' : 'top left'; ?>;
+      background-position: <?php echo $background_tiles_position === 'center' ? 'center center' : 'top left'; ?>;
 	  background-repeat: repeat;
 	  <?php endif; ?>	  	
 	}	

@@ -4,7 +4,7 @@
  * home.php
  * @link https://github.com/netbuddy-net/BootCMS
  * @package BootCMS
- * @since 2.1
+ * @since 2.2
  */
 
 get_header();
@@ -15,7 +15,7 @@ get_header();
 <?php
   $main_tag_classes = get_theme_mod( 'bootcms_main_tag_classes', '' );
   if ( $main_tag_classes ) { $main_tag_class = $main_tag_classes;} else {$main_tag_class = 'main-tag';} ?>
-  <main class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
+  <main id="main" class="<?php echo esc_attr( $main_tag_class ); ?>" itemprop="mainContentOfPage" itemscope itemtype="https://schema.org/WebPageElement">
   <h2><?php echo esc_html( get_theme_mod( 'bootcms_posts_home_title', 'Published Posts' ) ); ?></h2>
   <?php if ( have_posts() ) :
 	while ( have_posts() ) : the_post(); ?>
@@ -28,7 +28,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_published_date_post', true ) ) : ?>
 			<span class="posted-on">
 			  <?php printf(
-				'<span id="published-title-' . get_the_ID() . '">%s</span> <a href="%s">%s</a>',
+				'<span id="published-title-' . get_the_ID() . '" class="published-title">%s</span> <a href="%s">%s</a>',
 				esc_html__( 'Published:', 'bootcms' ),
 				esc_url( get_day_link(
 				  get_the_date( 'Y' ),
@@ -42,7 +42,7 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_modified_date_post', false ) ) : ?>
 			<span class="modified-on">
 			  <?php printf(
-				'<span id="modified-title-' . get_the_ID() . '">%s</span> %s',
+				'<span id="modified-title-' . get_the_ID() . '" class="modified-title">%s</span> %s',
 				esc_html__( 'Modified:', 'bootcms' ),
 				esc_html( get_the_modified_date() )
 			  ); ?>
@@ -59,25 +59,25 @@ get_header();
 		  <?php if ( get_theme_mod( 'bootcms_category_of_post', true ) ) : ?>
 			<span class="posted-in">
 			  <?php printf(
-				'<span id="category-title-' . get_the_ID() . '">%s</span> %s',
+				'<span id="category-title-' . get_the_ID() . '" class="category-title">%s</span> %s',
 				esc_html__( 'Category:', 'bootcms' ),
 				get_the_category_list( ', ' )
 			  ); ?>
 			</span>
 		  <?php endif; ?>
-		  <?php if ( get_theme_mod( 'bootcms_post_tags', false ) ) : ?>
-			<span class="posted-tags">
-			  <?php printf(
-				'<span id="tags-title-' . get_the_ID() . '">%s</span> %s',
-				esc_html__( 'Tags:', 'bootcms' ),
-				get_the_tag_list( '', ', ' )
-			  ); ?>
-			</span>
-		  <?php endif; ?>
+          <?php if ( get_theme_mod( 'bootcms_post_tags', false ) && has_tag() ) : ?>
+            <span class="posted-tags">
+              <?php printf(
+                '<span id="tags-title-' . get_the_ID() . '" class="tags-title">%s</span> %s',
+                esc_html__( 'Tags:', 'bootcms' ),
+                get_the_tag_list( '', ', ' )
+              ); ?>
+            </span>
+          <?php endif; ?>
 		  <?php if ( get_theme_mod( 'bootcms_comments_count', false ) ) : ?>
 			<span class="comments-count">
 			  <?php printf(
-				'<span id="comments-title-' . get_the_ID() . '">%s</span> <a href="%s">%s</a>',
+				'<span id="comments-title-' . get_the_ID() . '" class="comments-title">%s</span> <a href="%s">%s</a>',
 				esc_html__( 'Comments:', 'bootcms' ),
 				esc_url( get_comments_link() ),
 				esc_html( get_comments_number() )
@@ -110,16 +110,20 @@ get_header();
 	  $cta_html = get_theme_mod( 'bootcms_post_cta_html', '' );
 	  if ( ! empty( $cta_html ) ) : ?>
 	  <hr id="cta-hr">	  
-	<?php	echo wp_kses_post( $cta_html );
+	<?php	echo $cta_html;
 	  endif; ?>		
 	</div>
 	<!-- the pagination -->
-	  <?php the_posts_navigation(); ?>
+      <?php the_posts_pagination(); ?>
 	<?php else : ?>
 	<p><?php esc_html_e( 'No posts found.', 'bootcms' ); ?></p>
 	<?php endif; ?>
   </main>
-  
+<?php if ( is_active_sidebar( 'posts-sidebar' ) ) : ?>
+<aside class="posts-sidebar" aria-label="Posts sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
+  <?php dynamic_sidebar( 'posts-sidebar' ); ?>
+</aside>
+<?php endif; ?>
 <?php if ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
 <aside class="right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
   <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>
