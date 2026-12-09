@@ -161,7 +161,7 @@ function bootcms_search_snippets( $content, $search ) {
 </main>
 
 <?php if ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
-<aside class="right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
+<aside class="pages-right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
   <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>
 </aside>
 <?php endif; ?>

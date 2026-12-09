@@ -133,6 +133,7 @@ get_header();
 <?php if ( is_front_page() && is_active_sidebar( 'home-right-sidebar' ) ) : ?>
 <aside class="home-right-sidebar" aria-label="Homepage sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
   <?php dynamic_sidebar( 'home-right-sidebar' ); ?>
+</aside>
 <?php elseif ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
 <aside class="right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
   <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>

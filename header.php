@@ -122,7 +122,7 @@ if ( $bootcms_container_tag_classes ) { $bootcms_top_container_class = $bootcms_
       <?php endif; ?>
         <div class="header-content">
 		  <?php if ( display_header_text() ) : ?>
-          <h1>
+          <h1 class="bootcms-wrap-text">
             <?php echo esc_html( get_bloginfo( 'name' ) . ' ' ); ?>
             <?php if ( get_bloginfo( 'description' ) ) : ?>
               <br>
@@ -180,7 +180,7 @@ if ( $bootcms_container_tag_classes ) { $bootcms_top_container_class = $bootcms_
 				  'menu_class'     => 'navbar-nav me-auto mr-auto my-2 my-lg-0',
 				  'fallback_cb'    => '__return_false',
 				  'depth'          => 2,
-				  'walker'         => new WP_Bootstrap_Navwalker()
+				  'walker'         => new BootCMS_WP_Bootstrap_Navwalker()
 				)
 			  );
 			} else {
@@ -276,7 +276,7 @@ if ( $bootcms_container_tag_classes ) { $bootcms_top_container_class = $bootcms_
 		<?php endif; ?>
 		<?php if ( get_the_title() || get_bloginfo( 'name' ) ) : ?>
 		  <div class="navbar-mobile-title">
-			<span><?php echo esc_html( get_the_title() ?: get_bloginfo( 'name' ) ); ?></span>
+			<span class="bootcms-wrap-text"><?php echo esc_html( get_the_title() ?: get_bloginfo( 'name' ) ); ?></span>
 		  </div>
 		<?php endif; ?>
 		<button class="navbar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">

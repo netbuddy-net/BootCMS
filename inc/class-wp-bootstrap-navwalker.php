@@ -18,11 +18,11 @@
  */
 
 // Check if Class Exists.
-if ( ! class_exists( 'WP_Bootstrap_Navwalker' ) ) :
+if ( ! class_exists( 'BootCMS_WP_Bootstrap_Navwalker' ) ) :
 	/**
 	 * WP_Bootstrap_Navwalker class.
 	 */
-	class WP_Bootstrap_Navwalker extends Walker_Nav_Menu {
+	class BootCMS_WP_Bootstrap_Navwalker extends Walker_Nav_Menu {
 
 		/**
 		 * Whether the items_wrap contains schema microdata or not.

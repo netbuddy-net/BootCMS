@@ -154,12 +154,12 @@ function bootcms_enqueue_js_scripts() {
 	  'bootcms-bootcms',
 	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.css',
 	  array(),
-	  '2.1'
+	  '2.2'
   ); 
 	wp_enqueue_script(
 	  'bootcms-bootstrap',
 	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.js',
-	  $bootcms_js_dependencies, '2.1', true
+	  $bootcms_js_dependencies, '2.2', true
     );}
 // Bootstrap 
   if ( $bootcms_css_framework === 'bootstrap' ) {
@@ -361,36 +361,6 @@ add_filter( 'excerpt_length', function( $length ) {
   if ( $excerpt_length < 1 ) { $excerpt_length = 55; }
   return $excerpt_length;
 } );
-/* BootCMS JS Script for Navbar Toggle */
-function bootcms_mobile_nav_script() {
-?>
-<script>
-  const navbar = document.querySelector('.bootcms-navbar');
-  const toggle = document.querySelector('.navbar-toggle');
-  const menu = document.querySelector('.menu-main-navigation-container');
-  if (navbar && toggle && menu) {
-	toggle.addEventListener('click', function (event) {
-	  event.stopPropagation();
-	  const isOpen = menu.classList.toggle('is-open');
-	  toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-	});
-	document.addEventListener('click', function (event) {
-	  if (!navbar.contains(event.target)) {
-		menu.classList.remove('is-open');
-		toggle.setAttribute('aria-expanded', 'false');
-	  }
-	});
-	document.addEventListener('keydown', function (event) {
-	  if (event.key === 'Escape') {
-		menu.classList.remove('is-open');
-		toggle.setAttribute('aria-expanded', 'false');
-	  }
-	});	
-  }
-</script>
-<?php
-}
-add_action( 'wp_footer', 'bootcms_mobile_nav_script' );
 
 /* Display Custom fields section on theme activation */
 function bootcms_enable_custom_fields() {
@@ -657,7 +627,7 @@ function bootcms_editor_styles() {
 	
   if ( $bootcms_css_framework === 'bootcms' ) {
 	add_editor_style(
-	  'frameworks/bootcms/2.1/bootcms.css'
+	  'frameworks/bootcms/2.2/bootcms.css'
   );}
   if ( $bootcms_css_framework === 'bootstrap' ) {
 	$bootstrap_version = get_theme_mod( 'bootcms_bootstrap_version', '5.3.8' );
@@ -848,7 +818,7 @@ function bootcms_header_class($header_image_id, $header_image_background, $hd_im
 function bootcms_simple_styles_css() {
 if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 		return;
-	}		
+	}
   $header_text_color       = get_theme_mod( 'bootcms_header_text_color', '' );
   $header_background_color = get_theme_mod( 'bootcms_header_background_color', '' );
 
@@ -924,7 +894,8 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 	}
   <?php endif; ?>
   <?php if ( $header_background_color ) : ?>
-	.bootcms-header {
+  .native-header,
+  .bootcms-header {
 	  background-color: <?php echo esc_html( $header_background_color ); ?>;
 	}
   <?php endif; ?> 
@@ -939,13 +910,39 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 	  min-width: <?php echo esc_html( $logo_min_width ); ?>px; 
 	  max-width: <?php echo esc_html( $logo_max_width ); ?>px;
 	}
-  <?php endif; ?>   
+  <?php endif; ?>
+  <?php if ( has_header_image() ) : ?>
+    .native-header {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 2rem;
+    }
+    .header-custom-image > figure {
+      margin: 0 !important;
+    }
+    @media (min-width: 768px) {
+      .native-header .header-custom-image {
+        flex: 0 0 fit-content;
+      }
+      .native-header .header-sidebar {
+        flex: 1;
+        align-self: flex-start;
+    } }
+    @media (max-width: 767px) {
+      .native-header {
+        flex-direction: column;
+      }
+      .native-header .header-sidebar {
+        padding-left: 0 !important;
+    } }
+  <?php endif; ?>
   <?php if ( $navbar_text_color ) : ?>
 	.bootcms-navbar .sub-menu,
 	.bootcms-navbar {
 	  color: <?php echo esc_html( $navbar_text_color ); ?>;
 	}
   <?php endif; ?>
+  <?php if ( ! $navbar_background_color ) { $navbar_background_color = 'white'; } ?>
   <?php if ( $navbar_background_color ) : ?>
 	.bootcms-navbar .sub-menu,
 	.bootcms-navbar {
@@ -964,7 +961,7 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
       left: 0;
       z-index: 9999;
 	}
-	.bootcms-container-fluid header::before {
+	.bootcms-container-fluid > header::before {
       content: "";
       display: block;
       height: 55px;
@@ -1024,13 +1021,16 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
   <?php endif; ?> 
   <?php if ( $aside_text_color ) : ?>
 	.home-right-sidebar,
-	.right-sidebar {
+	.pages-right-sidebar,
+    .posts-sidebar {
 	  color: <?php echo esc_html( $aside_text_color ); ?>;
 	}
   <?php endif; ?>
   <?php if ( $aside_background_color ) : ?>
 	.home-right-sidebar,
-	.right-sidebar	{
+	.pages-right-sidebar,
+    .posts-sidebar,
+    .right-sidebars {
 	  background-color: <?php echo esc_html( $aside_background_color ); ?>;
 	}
   <?php endif; ?>
@@ -1041,7 +1041,8 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 	  width: <?php echo esc_html( ( 100 - (int) $right_sidebar_width ) . '%' ); ?>;
 	}
 	.frontpage-main-section aside,
-	.pages-main-section aside {
+	.pages-main-section aside,
+    .right-sidebars {
 	  width: <?php echo esc_html( (int) $right_sidebar_width . '%' ); ?>;
 	}
   <?php endif; ?>
@@ -1071,8 +1072,8 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 	  <?php else : ?>
       background-position: <?php echo $background_tiles_position === 'center' ? 'center center' : 'top left'; ?>;
 	  background-repeat: repeat;
-	  <?php endif; ?>	  	
-	}	
+	  <?php endif; ?>
+	}
   <?php endif; ?>
 </style>
 <?php

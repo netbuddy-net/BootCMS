@@ -119,16 +119,20 @@ get_header();
 	<p><?php esc_html_e( 'No posts found.', 'bootcms' ); ?></p>
 	<?php endif; ?>
   </main>
-<?php if ( is_active_sidebar( 'posts-sidebar' ) ) : ?>
-<aside class="posts-sidebar" aria-label="Posts sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
-  <?php dynamic_sidebar( 'posts-sidebar' ); ?>
-</aside>
-<?php endif; ?>
-<?php if ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
-<aside class="right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
-  <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>
-</aside>
-<?php endif; ?>  
+    <?php if ( is_active_sidebar( 'posts-sidebar' ) || is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
+        <div class="right-sidebars">
+            <?php if ( is_active_sidebar( 'posts-sidebar' ) ) : ?>
+                <aside class="posts-sidebar" aria-label="Posts sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
+                    <?php dynamic_sidebar( 'posts-sidebar' ); ?>
+                </aside>
+            <?php endif; ?>
+            <?php if ( is_active_sidebar( 'pages-right-sidebar' ) ) : ?>
+                <aside class="pages-right-sidebar" aria-label="Page sidebar" itemprop="hasPart" itemscope itemtype="https://schema.org/WPSideBar">
+                    <?php dynamic_sidebar( 'pages-right-sidebar' ); ?>
+                </aside>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 </div>
 </div>
 <?php

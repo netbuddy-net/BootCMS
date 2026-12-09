@@ -20,6 +20,12 @@ BootCMS includes support for Bootstrap, Foundation and Bulma, as well as its nat
 
 A detailed Help system is included.
 
+== Resources ==
+Screenshot:
+screenshot.jpg — Created by NetBuddy.Net using BootCMS classic WordPress theme.
+Copyright 2026 NetBuddy.Net.
+License: GPL-2.0-or-later.
+
 == License ==
 
 Bootstrap is licensed under the MIT License.
