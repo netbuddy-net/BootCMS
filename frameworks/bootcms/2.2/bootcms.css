@@ -11770,7 +11770,6 @@ nav.bootcms-navbar .sub-menu > li {
   margin: 0;
 }
 .bootcms-navbar .menu > .menu-item {
-  color: var(--body-color);
   padding-top: 0.55rem;
   padding-bottom: 0.55rem;
 }

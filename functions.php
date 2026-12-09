@@ -152,13 +152,13 @@ function bootcms_enqueue_js_scripts() {
   if ( $bootcms_css_framework === 'bootcms' ) {
 	wp_enqueue_style(
 	  'bootcms-bootcms',
-	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.css',
+	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.min.css',
 	  array(),
 	  '2.2'
   ); 
 	wp_enqueue_script(
 	  'bootcms-bootstrap',
-	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.js',
+	  get_template_directory_uri() . '/frameworks/bootcms/2.2/bootcms.min.js',
 	  $bootcms_js_dependencies, '2.2', true
     );}
 // Bootstrap 
@@ -627,7 +627,7 @@ function bootcms_editor_styles() {
 	
   if ( $bootcms_css_framework === 'bootcms' ) {
 	add_editor_style(
-	  'frameworks/bootcms/2.2/bootcms.css'
+	  'frameworks/bootcms/2.2/bootcms.min.css'
   );}
   if ( $bootcms_css_framework === 'bootstrap' ) {
 	$bootstrap_version = get_theme_mod( 'bootcms_bootstrap_version', '5.3.8' );
@@ -830,8 +830,8 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
   $bootcms_logo_image      = get_theme_mod( 'bootcms_logo_image', false );
   $footer_logo_image       = get_theme_mod( 'bootcms_footer_logo_image', false );
    
-  $navbar_text_color           = get_theme_mod( 'bootcms_navbar_text_color', '' );
-  $navbar_background_color     = get_theme_mod( 'bootcms_navbar_background_color', '' );
+  $navbar_text_color           = get_theme_mod( 'bootcms_navbar_text_color', 'dimgray' );
+  $navbar_background_color     = get_theme_mod( 'bootcms_navbar_background_color', 'white' );
   $navbar_position_choice      = get_theme_mod( 'bootcms_navbar_position_choice', '' ); 
   $navbar_horizontal_position  = get_theme_mod( 'bootcms_navbar_horizontal_position', 'bootcms-navbar-left' );
   
@@ -942,8 +942,8 @@ if ( get_theme_mod( 'bootcms_css_framework', 'bootcms' ) !== 'bootcms' ) {
 	  color: <?php echo esc_html( $navbar_text_color ); ?>;
 	}
   <?php endif; ?>
-  <?php if ( ! $navbar_background_color ) { $navbar_background_color = 'white'; } ?>
   <?php if ( $navbar_background_color ) : ?>
+    .bootcms-navbar .menu > .menu-item,
 	.bootcms-navbar .sub-menu,
 	.bootcms-navbar {
 	  background-color: <?php echo esc_html( $navbar_background_color ); ?>;
