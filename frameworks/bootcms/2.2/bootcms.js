@@ -163,7 +163,7 @@ function bootcmsPagination() {
       item.className = 'page-item disabled pagination-ellipsis';
       const span = document.createElement('span');
       span.className = 'page-link';
-      span.textContent = '…';
+      span.textContent = '\u2026';
       item.appendChild(span);
     return item; }
     function setControl(item, target) {
