@@ -638,7 +638,7 @@ blockquote + p.attribution {
   text-align: right;
 }
 blockquote + p.attribution::before {
-  content: "— ";
+  content: "\2014\00A0";
 }
 
 .img-fluid {
@@ -5311,7 +5311,7 @@ button:not(.btn, .btn-close),
   --alert-color: white;
   --alert-bg: var(--primary-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>⚪</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\26AA</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5325,7 +5325,7 @@ button:not(.btn, .btn-close),
   --alert-color: white;
   --alert-bg: var(--secondary-bg);
   --alert-border-color: tramsparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>🆕</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\01F195</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5339,7 +5339,7 @@ button:not(.btn, .btn-close),
   --alert-color: var(--body-color);
   --alert-bg: var(--success-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>✅</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\2705</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5353,7 +5353,7 @@ button:not(.btn, .btn-close),
   --alert-color: var(--body-color);
   --alert-bg: var(--info-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>ℹ️</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\2139\FE0F</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5367,7 +5367,7 @@ button:not(.btn, .btn-close),
   --alert-color: var(--body-color);
   --alert-bg: var(--warning-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>⚠️</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\26A0\FE0F</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5381,7 +5381,7 @@ button:not(.btn, .btn-close),
   --alert-color: var(--body-color);
   --alert-bg: var(--danger-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>⛔</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\26D4</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5395,7 +5395,7 @@ button:not(.btn, .btn-close),
   --alert-color: var(--body-color);
   --alert-bg: var(--light-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>🔘</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\1F518</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -5409,7 +5409,7 @@ button:not(.btn, .btn-close),
   --alert-color: white;
   --alert-bg: var(--dark-bg);
   --alert-border-color: transparent;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>🏆</text></svg>");
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='1em' font-size='70'>\1F3C6</text></svg>");
   padding-left: var(--padding-left);
   background-repeat: var(--background-repeat);
   background-position: var(--background-position);
@@ -12484,54 +12484,54 @@ a.external-link::after {
 }
 
 .badge-new::after {
-  content: "🆕";
+  content: "\1F195";
 }
 .badge-cool::after {
-  content: "🆒";
+  content: "\1F192";
 }
 .badge-free::after {
-  content: "🆓";
+  content: "\1F193";
 }
 .badge-okay::after {
-  content: "🆗";
+  content: "\1F197";
 }
 .badge-notice::after {
-  content: "❗";
+  content: "\2757";
   font-size: 1.4em !important;
   background-color: rgba(255, 255, 255, 0.7);
 }
 .badge-money::after {
-  content: "💲";
+  content: "\1F4B2";
   font-size: 1.4em !important;
   background-color: rgba(255, 255, 255, 0.7);
 }
 .badge-yes::after {
-  content: "✔️";
+  content: "\2714\FE0F";
   font-size: 1.4em !important;
   background-color: rgba(255, 255, 255, 0.7);
 }
 .badge-not::after {
-  content: "❌";
+  content: "\274C";
   font-size: 1.4em !important;
   background-color: rgba(255, 255, 255, 0.7);
 }
 .badge-star::after {
-  content: "⭐";
+  content: "\2B50";
 }
 .badge-info::after {
-  content: "ℹ️";
+  content: "\2139\FE0F";
 }
 .badge-success::after {
-  content: "✅";
+  content: "\2705";
 }
 .badge-warning::after {
-  content: "⚠️";
+  content: "\26A0\FE0F";
 }
 .badge-danger::after {
-  content: "⛔";
+  content: "\26D4";
 }
 .badge-registered::after {
-  content: "®️";
+  content: "\00AE\FE0F";
 }
 
 :is([class^="badge-"], [class*=" badge-"]):is(button, span, div, a, figure, picture, table, ul, ol) {
@@ -12784,7 +12784,7 @@ details.single > div {
 }
 
 .step.completed .step-indicator::before {
-    content: "✓";
+    content: "\2713";
 	font-weight: 500;
 }
 
@@ -12936,7 +12936,7 @@ details.single > div {
     height: calc(var(--substep-size) * 1.2);
 }
 .v-substep:has(input:checked) > .v-substep-indicator::before {
-    content: "✓";
+    content: "\2713";
 	color: white;
 	font-weight: 500;
 	font-size: calc(var(--substep-size) * 0.8);
